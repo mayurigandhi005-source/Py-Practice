@@ -1,106 +1,85 @@
-# Q8: import grade.py module
 import grade
-
-# Q7: datetime module
 from datetime import date
-
-# Q10: threading module
 import threading
 import time
-
-
-# Q1: Student class with constructor (Roll No, Name)
-# Q2: Create object and display details
-class Student:
-    def __init__(self, roll_no, name):
+import random
+class student:
+    def __init__(self,roll_no,name):
         self.roll_no = roll_no
         self.name = name
 
     def display(self):
-        print("Roll No:", self.roll_no, "| Name:", self.name)
+        print("roll_no",self.roll_no)
+        print("name",self.name)
 
+s1=student(1,'mayuri')
+s1.display()            
 
-# Q3: Getter and Setter for Marks
-# Q4: Calculate Grade using methods
-# Q6: Handle invalid marks using Exception Handling
-class MarksManager:
+class setMarks:
     def __init__(self):
-        self._marks = 0
-
+        self.marks= 0
     def get_marks(self):
-        return self._marks
+        return self.marks
+    def set_marks(self,marks):
+        if marks <0 or marks>100:
+            raise ValueError ("marks between 0 and 100")
+        self.marks=marks
 
-    def set_marks(self, marks):
-        if marks < 0 or marks > 100:
-            raise ValueError("Marks 0 between 100 ")
-        self._marks = marks
+    def calculate_marks(self):
+        return grade.get_grade(self.marks) 
+#  Delegation (setMarks delegates grade lookup to GradeService)   
+class GradeService:
 
-    def calculate_grade(self):
-        return grade.get_grade(self._marks)
+    def fetch_grade(self, marks):
+        return grade.get_grade(marks)                 
 
+service = GradeService()
 
-# Q5: Department container class to store multiple students
-class Department:
-    def __init__(self):
-        self.students = []
-
-    def add_student(self, student):
-        self.students.append(student)
-
-
-# Q7: Use datetime module to store admission date
-admission_date = date.today()
-
-
-# Q9: Inheritance and override grade calculation method
-class BaseGrade:
-    def get_grade(self, marks):
-        return grade.get_grade(marks)
-
-
-class MeritGrade(BaseGrade):
-    def get_grade(self, marks):
-        if marks >= 85:
-            return "A+ (Merit)"
-        return grade.get_grade(marks)
-
-
-# Q10: Create thread for report generation using sleep() and join()
-def print_report():
-    print("Report in process...")
-    time.sleep(2)
-    print("Report ready!")
-
-
-# --- Execution ---
-# Q1 & Q2
-s1 = Student(1, "mayuri")
-s1.display()
-
-# Q3, Q4 & Q6
-mm = MarksManager()
+s2 = setMarks()
 try:
-    mm.set_marks(80)
-    print("Marks:", mm.get_marks())
-    print( "Grade:", mm.calculate_grade())
-    mm.set_marks(150)  # invalid marks test
+    s2.set_marks(90)
+    print("marks",s2.get_marks()) 
+    print("grade",s2.calculate_marks())
+    s2.set_marks(150)
 except ValueError as e:
-    print("Error:", e)
+    print("error",e)  
 
-# Q5
-dept = Department()
-dept.add_student(s1)
-print("Department students count:", len(dept.students))
 
-# Q7
-print("Admission Date:", admission_date)
+# class Department:
+#     def __init__(self):
+#         self.students= []
+#     def add_std(self,student):
+#         self.students.append(student)
+# dept=Department()
+# dept.add_std(s1)
+# print("count",len(dept.students))        
 
-# Q9
-mg = MeritGrade()
-print("Merit Grade:", mg.get_grade(90))
+admission_date=date.today()
+print("admission",admission_date)
 
-# Q10
-t = threading.Thread(target=print_report)
+rand_roll = random.randint(100, 999)  # random number for roll/token
+print("random roll_no", rand_roll)
+
+class bgrade():
+    def get_grade(self,marks):
+        return grade.get_grade(marks)
+
+class mgrade(bgrade):
+    def get_grade(self,marks):
+        if marks > 90:
+            return "A+"
+        return grade.get_grade(marks)
+
+mg=mgrade()
+print("grade",mg.get_grade(96))   
+
+def report():
+    print("report in process")
+    time.sleep(2)
+    print("report is ready")
+t=threading.Thread(target=report)
 t.start()
-t.join()
-print("Program end..")
+t.join()    
+        
+            
+
